@@ -1,6 +1,6 @@
 // Service worker: once ag (guncel kod), ag yoksa onbellek (internetsiz acilis).
 // Tum yollar goreli: GitHub Pages alt klasorunde de calisir.
-const CACHE = 'celik-nobet-v0.1.4';
+const CACHE = 'celik-nobet-v0.1.5';
 const ASSETS = [
   './',
   'index.html',
@@ -40,7 +40,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()),
+    caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()),
   );
 });
 
@@ -56,7 +56,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
-    fetch(req)
+    // no-cache: tarayicinin 10 dakikalik HTTP onbellegi eski dosya vermesin, sunucuya sorulsun.
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
@@ -64,6 +65,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || Response.error())),
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.error())),
   );
 });

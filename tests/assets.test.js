@@ -31,7 +31,7 @@ test('src altindaki her JS modulu cevrimdisi listesinde', () => {
 test('index.html sayfasi referansli yollar mevcut', () => {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]).filter((p) => !p.startsWith('http'));
-  for (const r of refs) assert.ok(existsSync(join(root, r)), `eksik referans: ${r}`);
+  for (const r of refs) assert.ok(existsSync(join(root, r.split('?')[0])), `eksik referans: ${r}`);
 });
 
 test('manifest ikonlari mevcut ve goreli', () => {

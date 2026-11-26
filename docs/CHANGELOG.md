@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## 0.1.5 – güncellemeler hemen gelsin
+
+- Tarayıcının HTTP önbelleği yeni sürümde eski CSS bırakabiliyordu (0.1.4 düzeltmesi 10 dakikaya kadar görünmüyordu). Service worker artık dosyaları sunucudan doğrular; CSS adresi sürümlü.
+
 ## 0.1.4 – dokunma düzeltmesi
 
 - Kök neden: oyun içi HUD katmanı tüm ekranı kaplayıp dokunuşları yutuyordu (`#ui .hud { pointer-events: auto }`). Yön tuşları, ateş tuşu ve haritaya dokunma 0.1.0 sürümünden beri çalışmıyordu. Regresyon testi: `tests/hud.test.js`.
