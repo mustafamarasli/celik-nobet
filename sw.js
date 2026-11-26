@@ -1,6 +1,6 @@
 // Service worker: ilk yuklemeden sonra internetsiz acilis (cache-first).
 // Tum yollar goreli: GitHub Pages alt klasorunde de calisir.
-const CACHE = 'celik-nobet-v0.1.0';
+const CACHE = 'celik-nobet-v0.1.1';
 const ASSETS = [
   './',
   'index.html',
