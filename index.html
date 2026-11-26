@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Çelik Nöbet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1a2e">
+<meta name="description" content="Çelik Nöbet - retro piksel tank keşif oyunu">
+<title>Çelik Nöbet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="rotate" class="rotate">Telefonu dik tutun</div>
+<div id="game-host"></div>
+
+<div id="ui">
+  <!-- Acilis -->
+  <section class="screen" id="s-splash">
+    <div class="logo">ÇELİK<br>NÖBET</div>
+    <p class="dim">Dokunarak başla</p>
+  </section>
+
+  <!-- Ana menu -->
+  <section class="screen hidden" id="s-menu">
+    <div class="logo small">ÇELİK NÖBET</div>
+    <div class="stack">
+      <button class="btn big" data-go="levels">Görevler</button>
+      <button class="btn" data-go="settings">Ayarlar</button>
+      <button class="btn" data-go="howto">Nasıl oynanır</button>
+    </div>
+    <p class="dim foot">Sürüm 0.1.0</p>
+  </section>
+
+  <!-- Gorev secimi -->
+  <section class="screen hidden" id="s-levels">
+    <header class="bar"><button class="btn ghost" data-go="menu">&larr;</button><h2>Görevler</h2><span></span></header>
+    <div class="list" id="level-list"></div>
+  </section>
+
+  <!-- Gorev bilgisi -->
+  <section class="screen hidden" id="s-info">
+    <header class="bar"><button class="btn ghost" data-go="levels">&larr;</button><h2 id="info-title">Görev</h2><span></span></header>
+    <div class="panel" id="info-body"></div>
+    <div class="stack">
+      <div class="seg" id="info-diff"></div>
+      <button class="btn big" id="info-start">Başla</button>
+    </div>
+  </section>
+
+  <!-- Ayarlar -->
+  <section class="screen hidden" id="s-settings">
+    <header class="bar"><button class="btn ghost" data-go="menu">&larr;</button><h2>Ayarlar</h2><span></span></header>
+    <div class="panel" id="settings-body"></div>
+  </section>
+
+  <!-- Nasil oynanir -->
+  <section class="screen hidden" id="s-howto">
+    <header class="bar"><button class="btn ghost" data-go="menu">&larr;</button><h2>Nasıl oynanır</h2><span></span></header>
+    <div class="panel prose">
+      <p><b>Amaç:</b> 3 sinyal kulesini etkinleştir, sonra tahliye noktasına ulaş.</p>
+      <p><b>Kule:</b> Tankını kulenin çevresinde 3 saniye tut. Alandan çıkarsan ilerleme yavaş azalır.</p>
+      <p><b>Tahliye:</b> 3 kule açılınca tahliye noktası açılır.</p>
+      <p><b>Zırh:</b> Sıfıra inerse görev başarısız olur. Tamir kiti zırhı yeniler.</p>
+      <p><b>Sis:</b> Görülmeyen alan karanlıktır. Gezdiğin yer mini haritada kalır.</p>
+      <p><b>Savaş:</b> Taret en yakın görünür düşmana döner. Duvar arkasındakiler otomatik seçilmez. Ağır araca arkadan vurmak 2 kat hasar verir.</p>
+      <p><b>Arazi:</b> Çamur yavaşlatır, asfalt hızlandırır, kaya mermiyi durdurur, kum torbası 3 isabette yıkılır.</p>
+    </div>
+  </section>
+
+  <!-- Oyun HUD -->
+  <div class="hud hidden" id="hud">
+    <div class="hud-top">
+      <div class="armor"><div class="armor-fill" id="armor-fill"></div><span id="armor-txt">100</span></div>
+      <div class="hud-stat" id="hud-towers">Kule 0/3</div>
+      <div class="hud-stat" id="hud-time">00:00</div>
+      <button class="btn ghost pause-btn" id="btn-pause" aria-label="Duraklat">II</button>
+    </div>
+    <canvas id="minimap" width="90" height="135"></canvas>
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <!-- Duraklat -->
+  <section class="screen overlay hidden" id="s-pause">
+    <div class="panel center">
+      <h2>Duraklatıldı</h2>
+      <div class="stack">
+        <button class="btn big" id="pause-resume">Devam</button>
+        <button class="btn" id="pause-restart">Yeniden başla</button>
+        <div class="seg" id="pause-scheme"></div>
+        <button class="btn" id="pause-menu">Görev listesi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sonuc -->
+  <section class="screen overlay hidden" id="s-result">
+    <div class="panel center">
+      <h2 id="res-title">Sonuç</h2>
+      <div class="stats" id="res-stats"></div>
+      <div class="badges" id="res-badges"></div>
+      <div class="stack">
+        <button class="btn" id="res-retry">Tekrar dene</button>
+        <button class="btn big hidden" id="res-next">Sonraki görev</button>
+        <button class="btn" id="res-list">Görev listesi</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/phaser.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

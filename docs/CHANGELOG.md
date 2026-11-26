@@ -1,0 +1,16 @@
+# Değişiklik Günlüğü
+
+## 0.1.0 – 2026-11-26
+
+İlk çalışan sürüm (TASK-001 … TASK-008 kapsamı; yayın TASK-009 bekliyor).
+
+- Çekirdek kurallar (Phaser'dan bağımsız): harita ve arazi, A*, gorus hatti, tank hareketi ve taret, düşman durum makinesi (DEVRIYE/ALARM/TAKIP/ARAMA), kule ve tahliye, zırh ve hasar, takviyeler, kum torbası.
+- 4 düşman türü, 8 görev (tohumlu üretim + ulaşılabilirlik doğrulaması), 3 zorluk.
+- Phaser 3.90.0 (`vendor/`, lisans dosyasıyla), derleme adımı yok.
+- Üç kontrol şeması (tuşlu, kaydırmalı, dokunmatik) + klavye; solak yerleşimi, tuş boyutu, saydamlık.
+- HTML arayüz: açılış, ana menü, görev listesi, görev bilgisi, ayarlar, nasıl oynanır, duraklatma, sonuç; oyun HUD ve mini harita.
+- Sürümlü kayıt (localStorage), bozuk kayıtta varsayılana dönüş, görev ilerlemesi ve rozetler.
+- Web Audio ile sentezlenen efektler; ses ve sarsıntı ayrı kapatılabilir.
+- PWA: manifest, ikonlar (kodla üretilmiş PNG), service worker (cache-first), iOS meta etiketleri.
+- Yan çevrilince "Telefonu dik tutun" uyarısı; sekme arka plana gidince oyun duraklar.
+- Testler: `npm test` (56 test).

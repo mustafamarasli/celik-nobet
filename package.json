@@ -1,0 +1,13 @@
+{
+  "name": "celik-nobet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Celik Nobet - iPhone icin retro piksel tank kesif oyunu",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "levels": "node tools/uret-gorevler.mjs",
+    "icons": "node tools/uret-ikon.mjs"
+  },
+  "license": "UNLICENSED"
+}
