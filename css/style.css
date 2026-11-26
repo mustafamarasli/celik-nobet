@@ -31,7 +31,8 @@ html, body {
 #game-host canvas { display: block; touch-action: none; }
 
 #ui { pointer-events: none; }
-#ui .screen, #ui .hud, #ui .btn, #ui .panel { pointer-events: auto; }
+/* .hud buraya eklenmez: tam ekran katman oyun dokunuslarini yutar (bkz. tests/hud.test.js). */
+#ui .screen, #ui .btn, #ui .panel { pointer-events: auto; }
 
 .hidden { display: none !important; }
 
@@ -128,7 +129,7 @@ input[type="range"] { width: 160px; height: 44px; accent-color: var(--turq); }
 
 /* HUD */
 .hud { position: fixed; inset: 0; pointer-events: none; }
-.hud > * { pointer-events: auto; }
+
 .hud-top {
   position: absolute; top: calc(8px + var(--safe-t)); left: calc(8px + var(--safe-l)); right: calc(8px + var(--safe-r));
   display: flex; align-items: center; gap: 8px;
@@ -147,13 +148,13 @@ input[type="range"] { width: 160px; height: 44px; accent-color: var(--turq); }
 }
 .pause-btn { min-width: 56px; min-height: 56px; padding: 0; font-size: 18px; background: rgba(0,0,0,0.55); }
 #minimap {
-  position: absolute; right: calc(8px + var(--safe-r)); top: calc(56px + var(--safe-t));
+  position: absolute; right: calc(8px + var(--safe-r)); top: calc(72px + var(--safe-t));
   width: 90px; height: 135px; border: 2px solid var(--sand); background: #000; image-rendering: pixelated;
   opacity: 0.9;
 }
 .toast {
   position: absolute; left: 50%; transform: translateX(-50%);
-  top: calc(60px + var(--safe-t)); width: min(92%, 420px);
+  top: calc(216px + var(--safe-t)); width: min(92%, 420px);
   background: rgba(10,13,20,0.9); border: 2px solid var(--turq); padding: 10px 12px;
   font-size: 14px; line-height: 1.4; text-align: center;
 }

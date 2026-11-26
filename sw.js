@@ -1,6 +1,6 @@
 // Service worker: once ag (guncel kod), ag yoksa onbellek (internetsiz acilis).
 // Tum yollar goreli: GitHub Pages alt klasorunde de calisir.
-const CACHE = 'celik-nobet-v0.1.3';
+const CACHE = 'celik-nobet-v0.1.4';
 const ASSETS = [
   './',
   'index.html',

@@ -189,6 +189,8 @@ function ensurePhaser() {
     // Sabit boyut + elle yeniden boyutlandirma: RESIZE modunda ilk karede 0x0 olcum riski var.
     scale: { mode: Phaser.Scale.NONE },
     input: { activePointers: 3 },
+    // Sesler src/audio/sfx.js ile uretilir; Phaser ikinci bir ses sistemi acmasin.
+    audio: { noAudio: true },
     render: { antialias: false, roundPixels: true },
     scene: [GameScene],
   });

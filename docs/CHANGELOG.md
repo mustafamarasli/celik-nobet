@@ -1,5 +1,12 @@
 # Değişiklik Günlüğü
 
+## 0.1.4 – dokunma düzeltmesi
+
+- Kök neden: oyun içi HUD katmanı tüm ekranı kaplayıp dokunuşları yutuyordu (`#ui .hud { pointer-events: auto }`). Yön tuşları, ateş tuşu ve haritaya dokunma 0.1.0 sürümünden beri çalışmıyordu. Regresyon testi: `tests/hud.test.js`.
+- Kullanılmayan Phaser ses sistemi kapatıldı.
+- Mini harita duraklat tuşunun altına alındı; ipucu kutusu mini haritanın altında.
+- Ana menüde doğru sürüm numarası.
+
 ## 0.1.3 – iOS düzeltmeleri
 
 - Oyun motoru WebGL yerine CANVAS ile açılıyor (iOS Safari'de bozuk ekran riski).
