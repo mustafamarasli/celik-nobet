@@ -5,15 +5,28 @@ export function createSfx() {
   let master = null;
   const state = { efekt: true, muzik: false };
 
+  // Ses hatasi oyunu durdurmasin: her hata sessizce efektleri kapatir.
+  let broken = false;
   const ensure = () => {
-    if (ctx) return ctx;
-    const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
-    if (!AC) return null;
-    ctx = new AC();
-    master = ctx.createGain();
-    master.gain.value = 0.5;
-    master.connect(ctx.destination);
-    return ctx;
+    if (ctx || broken) return ctx;
+    try {
+      const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!AC) { broken = true; return null; }
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+      return ctx;
+    } catch (err) {
+      broken = true;
+      ctx = null;
+      console.warn('Ses baslatilamadi:', err);
+      return null;
+    }
+  };
+
+  const safe = (fn) => (...args) => {
+    try { fn(...args); } catch (err) { console.warn('Ses efekti hatasi:', err); }
   };
 
   const noise = (dur, gain, freq = 900, type = 'lowpass') => {
@@ -51,24 +64,24 @@ export function createSfx() {
   };
 
   return {
-    unlock() {
+    unlock: safe(() => {
       const c = ensure();
-      if (c && c.state === 'suspended') c.resume();
-    },
+      if (c && c.state === 'suspended') c.resume().catch(() => {});
+    }),
     setOptions(o) {
       state.efekt = o.sesEfekt !== false;
     },
-    shot() { noise(0.12, 0.6, 1800); tone(180, 0.12, 0.25, 'sawtooth', 60); },
-    hit() { noise(0.08, 0.4, 700); tone(320, 0.06, 0.15, 'square', 120); },
-    explode() { noise(0.6, 0.9, 500); tone(90, 0.5, 0.3, 'sawtooth', 30); },
-    impact() { noise(0.1, 0.35, 1200, 'bandpass'); },
-    sandbag() { noise(0.25, 0.5, 400); },
-    alert() { tone(880, 0.08, 0.12, 'square'); },
-    tower() { tone(330, 0.15, 0.2, 'triangle', 990); tone(660, 0.2, 0.15, 'triangle', 1320, 0.12); },
-    pickup() { tone(523, 0.1, 0.15, 'triangle'); tone(784, 0.14, 0.15, 'triangle', null, 0.09); },
-    win() {
+    shot: safe(() => { noise(0.12, 0.6, 1800); tone(180, 0.12, 0.25, 'sawtooth', 60); }),
+    hit: safe(() => { noise(0.08, 0.4, 700); tone(320, 0.06, 0.15, 'square', 120); }),
+    explode: safe(() => { noise(0.6, 0.9, 500); tone(90, 0.5, 0.3, 'sawtooth', 30); }),
+    impact: safe(() => { noise(0.1, 0.35, 1200, 'bandpass'); }),
+    sandbag: safe(() => { noise(0.25, 0.5, 400); }),
+    alert: safe(() => { tone(880, 0.08, 0.12, 'square'); }),
+    tower: safe(() => { tone(330, 0.15, 0.2, 'triangle', 990); tone(660, 0.2, 0.15, 'triangle', 1320, 0.12); }),
+    pickup: safe(() => { tone(523, 0.1, 0.15, 'triangle'); tone(784, 0.14, 0.15, 'triangle', null, 0.09); }),
+    win: safe(() => {
       [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, 0.2, 'triangle', null, i * 0.14));
-    },
-    lose() { tone(330, 0.6, 0.3, 'sawtooth', 55); noise(0.6, 0.25, 300); },
+    }),
+    lose: safe(() => { tone(330, 0.6, 0.3, 'sawtooth', 55); noise(0.6, 0.25, 300); }),
   };
 }

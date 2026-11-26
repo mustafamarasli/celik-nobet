@@ -1,5 +1,16 @@
 # Değişiklik Günlüğü
 
+## 0.1.3 – iOS düzeltmeleri
+
+- Oyun motoru WebGL yerine CANVAS ile açılıyor (iOS Safari'de bozuk ekran riski).
+- Ses sistemi hatalara karşı korundu: ses başlatma veya efekt hatası oyunu durdurmaz, sessizce devre dışı kalır.
+- Hata uyarıları dosya ve satır bilgisi içerir; konsola da yazılır.
+- Service worker önbellek sürümü `v0.1.3`.
+
+## 0.1.2 – dağıtım
+
+- Service worker önce ağı dener (eski önbellek kodunun takılmasını önler).
+
 ## 0.1.1 – düzeltmeler
 
 - Oyun açılışta donuyordu: harita 5400 ayrı GPU çizimiyle kuruluyordu (≈9 sn). Tek canvas dokusuna çizim yapıldı (≈0,3 sn).

@@ -176,8 +176,10 @@ function ensurePhaser() {
   window.addEventListener('resize', () => {
     if (phaser?.isBooted) phaser.scale.resize(viewW(), viewH());
   });
+  // CANVAS: iOS Safari'de WebGL RenderTexture/tint yollari bozuk cizim verebiliyor.
+  // Harita 90x60 karo, CANVAS bu boyutta yeterince hizli.
   phaser = new Phaser.Game({
-    type: Phaser.AUTO,
+    type: Phaser.CANVAS,
     parent: 'game-host',
     width: viewW(),
     height: viewH(),
@@ -385,8 +387,15 @@ export function boot() {
   });
   sfx.setOptions(save.ayarlar);
   // Beklenmeyen hatalari oyuncuya goster (sessiz donma yerine)
-  window.addEventListener("error", (e) => toast("Hata: " + (e.message || "bilinmeyen"), 8000));
-  window.addEventListener("unhandledrejection", (e) => toast("Hata: " + String(e.reason?.message ?? e.reason), 8000));
+  window.addEventListener("error", (e) => {
+    const yer = e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '';
+    console.error('Hata:', e.error || e.message);
+    toast("Hata: " + (e.message || "bilinmeyen") + yer, 8000);
+  });
+  window.addEventListener("unhandledrejection", (e) => {
+    console.error('Yakalanmamis:', e.reason);
+    toast("Hata: " + String(e.reason?.message ?? e.reason), 8000);
+  });
   // Hata ayiklama kancasi (yalniz ?debug ile)
   if (location.search.includes('debug')) window.__celik = { game: () => phaser };
   // Ilk acilis: splash'ten sonra menu
