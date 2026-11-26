@@ -1,6 +1,6 @@
-// Service worker: ilk yuklemeden sonra internetsiz acilis (cache-first).
+// Service worker: once ag (guncel kod), ag yoksa onbellek (internetsiz acilis).
 // Tum yollar goreli: GitHub Pages alt klasorunde de calisir.
-const CACHE = 'celik-nobet-v0.1.1';
+const CACHE = 'celik-nobet-v0.1.2';
 const ASSETS = [
   './',
   'index.html',
@@ -54,17 +54,16 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res.ok && new URL(req.url).origin === self.location.origin) {
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
         return res;
-      });
-    }),
+      })
+      .catch(() => caches.match(req).then((hit) => hit || Response.error())),
   );
 });
