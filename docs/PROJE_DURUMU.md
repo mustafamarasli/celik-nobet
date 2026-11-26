@@ -35,3 +35,8 @@ Durum sözlüğü: **Bekliyor** · **Devam** · **Test edildi** (otomatik ve/vey
 2. 60 FPS ölçümü (cihazda) ve gerekirse atış sprite'larının havuzlanması (şu an her karede yeniden oluşturuluyor).
 3. Müzik (isteğe bağlı) ve ses dengesinin kulakla ayarlanması.
 4. Gerçek iPhone testi (yayın adresinden: Safari → Paylaş → Ana Ekrana Ekle).
+
+## 2026-11-26 – 0.1.5
+
+- Kök neden bulundu: HUD katmanı dokunuşları yutuyordu; önceki "kontroller test edildi" kayıtları kontrolcüyü doğrudan çağırdığı için geçersizdi.
+- Telefon boyutunda tarayıcıda doğrulandı (üç kontrol şeması, ateş, duraklat). Gerçek iPhone testi ve ses kontrolü bekliyor.
