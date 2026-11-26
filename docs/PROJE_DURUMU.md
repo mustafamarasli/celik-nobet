@@ -14,7 +14,7 @@ Durum sözlüğü: **Bekliyor** · **Devam** · **Test edildi** (otomatik ve/vey
 | TASK-006 | Kuleler, tahliye, sis, mini harita, 8 görev | Test edildi | Kule etkinleşme/azalma, tahliye kilidi, kazanma, 8 görevde tüm hedeflere yol (otomatik test). Mini harita tarayıcıda çiziliyor. |
 | TASK-007 | Menüler, ayarlar, kayıt, görsel, ses | Kısmen | Kayıt (bozuk veri, sürüm, ilerleme) birim testli. Menüler tarayıcıda açıldı. Ses sentezi kodlandı ama kulakla doğrulanmadı. Müzik yok (yalnızca efekt). |
 | TASK-008 | PWA, performans, son testler | Kısmen | Service worker ve manifest yazıldı; dosya listesi testle doğrulandı. Çevrimdışı açılış denenmedi. **60 FPS ölçülmedi** (önizleme ortamında kare hızı kısıtlı). |
-| TASK-009 | GitHub Pages yayını | Bekliyor | Depo `mustafamarasli/celik-nobet` henüz oluşturulmadı; kullanıcı onayı gerekiyor. |
+| TASK-009 | GitHub Pages yayını | Test edildi | https://mustafamarasli.github.io/celik-nobet/ açılıyor; 10 dosya (sayfa, CSS, Phaser, kod, görevler, ikonlar, sw, manifest) 200 döndü; canlı sitede menü → görev → oyun akışı çalıştı. |
 
 ## Test sonuçları
 
@@ -34,4 +34,4 @@ Durum sözlüğü: **Bekliyor** · **Devam** · **Test edildi** (otomatik ve/vey
 1. Gerçek iPhone'da üç şemanın testi (dokunma, çoklu parmak, Ana Ekrana Ekle, çevrimdışı açılış).
 2. 60 FPS ölçümü (cihazda) ve gerekirse atış sprite'larının havuzlanması (şu an her karede yeniden oluşturuluyor).
 3. Müzik (isteğe bağlı) ve ses dengesinin kulakla ayarlanması.
-4. TASK-009: kullanıcı boş depo açınca Pages yayını ve adres doğrulaması.
+4. Gerçek iPhone testi (yayın adresinden: Safari → Paylaş → Ana Ekrana Ekle).
