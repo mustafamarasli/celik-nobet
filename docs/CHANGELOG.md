@@ -1,5 +1,15 @@
 # Değişiklik Günlüğü
 
+## 0.1.1 – düzeltmeler
+
+- Oyun açılışta donuyordu: harita 5400 ayrı GPU çizimiyle kuruluyordu (≈9 sn). Tek canvas dokusuna çizim yapıldı (≈0,3 sn).
+- Sürekli uğultu: idle motor sesi oyun açılır açılmaz çalıyor ve hiç durmuyordu. Motor sesi kaldırıldı; yalnızca olay sesleri (ateş, isabet, patlama, kule, zafer/kayıp) kaldı.
+- Sis katmanı yarı çözünürlükte (bellek ve mobil GPU yükü azaldı).
+- Takipte ve aramada düşmanlar A* yolunu kullanır (duvar arkasında takılmıyor).
+- Beklenmeyen hatalar artık sessizce değil, ekranda kısa uyarı olarak gösterilir.
+- Sahne yeniden başlatıldığında birikmiş kontrol dinleyicileri temizleniyor.
+- Sözdizimi testi eklendi (tüm kaynak dosyalar); toplam 76 test.
+
 ## 0.1.0 – 2026-11-26
 
 İlk çalışan sürüm (TASK-001 … TASK-008 kapsamı; yayın TASK-009 bekliyor).

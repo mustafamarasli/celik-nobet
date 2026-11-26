@@ -3,7 +3,7 @@
 import { TILE, COLS, ROWS, PLAYER, TOWER, TILE_CHARS } from '../config/balance.js';
 import { createGame, step } from '../core/game.js';
 import { InputController } from '../input/controller.js';
-import { makeTextures, tileKey, enemyHullKey, enemyTint } from '../art/sprites.js';
+import { makeTextures, enemyHullKey, enemyTint, paintTile } from '../art/sprites.js';
 
 const W = COLS * TILE;
 const H = ROWS * TILE;
@@ -27,19 +27,18 @@ export class GameScene extends Phaser.Scene {
     this.g = createGame(d.level, { difficulty: d.zorluk });
     this.sfx = d.sfx;
     this.sfx.setOptions({ sesEfekt: d.sesEfekt });
-    this.sfx.engineLevel(0);
     this.shake = d.sarsinti !== false;
 
     this.cameras.main.setBounds(0, 0, W, H);
     this.cameras.main.setZoom(1.3);
     this.cameras.main.setBackgroundColor(0x0f1a2e);
 
-    // Zemin: tum karolar tek dokuya cizilir.
-    this.mapRT = this.add.renderTexture(0, 0, W, H).setOrigin(0, 0).setDepth(0);
-    this.drawWholeMap();
+    // Zemin: tum karolar tek bir canvas dokusuna cizilir (hizli).
+    this.buildMap();
 
     // Sis: dokunulmayan alan karanlik, gezilen alan acik.
-    this.fog = this.add.renderTexture(0, 0, W, H).setOrigin(0, 0).setDepth(60);
+    // Sis yari cozunurlukte (bellek ve mobil GPU icin); her karo 16x16 piksel.
+    this.fog = this.add.renderTexture(0, 0, W / 2, H / 2).setOrigin(0, 0).setScale(2).setDepth(60);
     this.fog.fill(0x0a0d14, 0.94);
     this.erased = new Uint8Array(COLS * ROWS);
     this.refreshFog();
@@ -80,7 +79,6 @@ export class GameScene extends Phaser.Scene {
   teardown() {
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.controller?.detach();
-    this.sfx.engineOff();
   }
 
   requestPause() {
@@ -89,16 +87,21 @@ export class GameScene extends Phaser.Scene {
 
   setPaused(p) {
     this.paused = p;
-    if (p) this.sfx.engineOff();
   }
 
-  drawWholeMap() {
+  buildMap() {
     const grid = this.g.grid;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
     for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        this.mapRT.draw(tileKey(grid.terrainAt(c, r)), c * TILE, r * TILE);
-      }
+      for (let c = 0; c < COLS; c++) paintTile(ctx, grid.terrainAt(c, r), c * TILE, r * TILE, TILE);
     }
+    this.mapCanvas = canvas;
+    if (this.textures.exists('mapbg')) this.textures.remove('mapbg');
+    this.textures.addCanvas('mapbg', canvas);
+    this.add.image(0, 0, 'mapbg').setOrigin(0, 0).setDepth(0);
   }
 
   // Yeni acilan karolari sisten temizle (cift silme yok).
@@ -109,7 +112,7 @@ export class GameScene extends Phaser.Scene {
         this.erased[k] = 1;
         const r = Math.floor(k / COLS);
         const c = k - r * COLS;
-        this.fog.erase('clear', c * TILE, r * TILE);
+        this.fog.erase('clear16', c * 16, r * 16);
       }
     }
   }
@@ -117,7 +120,8 @@ export class GameScene extends Phaser.Scene {
   // Bir karo kumu/torba degisti: zemini yeniden ciz.
   redrawTile(c, r) {
     const terrain = this.g.grid.terrainAt(c, r);
-    this.mapRT.draw(tileKey(terrain), c * TILE, r * TILE);
+    paintTile(this.mapCanvas.getContext('2d'), terrain, c * TILE, r * TILE, TILE);
+    this.textures.get('mapbg').refresh();
   }
 
   update(_t, dtMs) {
@@ -132,8 +136,6 @@ export class GameScene extends Phaser.Scene {
     const mult = this.g.fastTimer > 0 ? PLAYER.fastReloadMult : 1;
     this.controller.setReloadFrac(1 - this.g.tank.reload / (PLAYER.reloadSec * mult));
 
-    const speed = Math.hypot(this.g.tank.vx, this.g.tank.vy) / PLAYER.maxSpeed;
-    this.sfx.engineLevel(Math.min(1, speed));
 
     this.hudTimer += dt;
     if (this.hudTimer > 0.1) { this.hudTimer = 0; this.pushHud(false); }
@@ -253,7 +255,6 @@ export class GameScene extends Phaser.Scene {
 
   finish() {
     this.controller.setReloadFrac(0);
-    this.sfx.engineOff();
     if (this.g.status === 'won') this.sfx.win(); else this.sfx.lose();
     this.time.delayedCall(700, () => this.data_.onEnd?.(this.g.result));
   }

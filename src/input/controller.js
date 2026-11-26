@@ -30,7 +30,8 @@ export class InputController {
     s.input.on('pointermove', this.onMove, this);
     s.input.on('pointerup', this.onUp, this);
     s.input.on('pointerupoutside', this.onUp, this);
-    s.scale.on('resize', () => this.layout());
+    this.onResize = () => this.layout();
+    s.scale.on('resize', this.onResize);
     this.layout();
   }
 
@@ -40,6 +41,7 @@ export class InputController {
     s.input.off('pointermove', this.onMove, this);
     s.input.off('pointerup', this.onUp, this);
     s.input.off('pointerupoutside', this.onUp, this);
+    s.scale.off('resize', this.onResize);
     this.gfx?.destroy();
     this.reset();
   }

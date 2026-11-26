@@ -3,7 +3,6 @@
 export function createSfx() {
   let ctx = null;
   let master = null;
-  let engine = null;
   const state = { efekt: true, muzik: false };
 
   const ensure = () => {
@@ -58,7 +57,6 @@ export function createSfx() {
     },
     setOptions(o) {
       state.efekt = o.sesEfekt !== false;
-      if (!state.efekt && engine) engine.g.gain.value = 0;
     },
     shot() { noise(0.12, 0.6, 1800); tone(180, 0.12, 0.25, 'sawtooth', 60); },
     hit() { noise(0.08, 0.4, 700); tone(320, 0.06, 0.15, 'square', 120); },
@@ -72,25 +70,5 @@ export function createSfx() {
       [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, 0.2, 'triangle', null, i * 0.14));
     },
     lose() { tone(330, 0.6, 0.3, 'sawtooth', 55); noise(0.6, 0.25, 300); },
-    // Motor sesi: hiz orani 0..1
-    engineLevel(speed01) {
-      const c = ensure();
-      if (!c || !state.efekt) return;
-      if (!engine) {
-        const o = c.createOscillator();
-        const g = c.createGain();
-        o.type = 'sawtooth';
-        o.frequency.value = 42;
-        g.gain.value = 0;
-        o.connect(g).connect(master);
-        o.start();
-        engine = { o, g };
-      }
-      engine.o.frequency.value = 40 + speed01 * 30;
-      engine.g.gain.value = 0.04 + speed01 * 0.05;
-    },
-    engineOff() {
-      if (engine) engine.g.gain.value = 0;
-    },
   };
 }

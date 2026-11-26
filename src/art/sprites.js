@@ -111,6 +111,9 @@ export function makeTextures(scene) {
   gen(scene, 'clear', T, T, (g) => {
     px(g, 0, 0, T, T, 0xffffff);
   });
+  gen(scene, 'clear16', 16, 16, (g) => {
+    px(g, 0, 0, 16, 16, 0xffffff);
+  });
   gen(scene, 'fogblack', T, T, (g) => {
     px(g, 0, 0, T, T, PALETTE.night);
   });
@@ -163,4 +166,37 @@ export function enemyTint(type) {
 // Tile anahtari: arazi adi -> doku
 export function tileKey(terrain) {
   return { kum: 'tile_kum', camur: 'tile_camur', asfalt: 'tile_asfalt', kaya: 'tile_kaya', torba: 'tile_torba' }[terrain] ?? 'tile_kum';
+}
+
+// Karo, 2D canvas uzerine cizilir (tek tek GPU cizimi yerine): harita olusumu milisaniyeler surer.
+export function hex(n) {
+  return '#' + n.toString(16).padStart(6, '0');
+}
+
+export function paintTile(ctx, terrain, x, y, T = 32) {
+  const base = {
+    kum: PALETTE.sand, camur: PALETTE.mud, asfalt: PALETTE.asphalt, kaya: PALETTE.rock, torba: PALETTE.bag,
+  }[terrain] ?? PALETTE.sand;
+  ctx.fillStyle = hex(base);
+  ctx.fillRect(x, y, T, T);
+  // Sabit (konumdan turetilen) benekler: her yenilemede ayni desen
+  const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+  const speck = { camur: PALETTE.mudDark, kaya: PALETTE.rockDark, torba: PALETTE.bagDark }[terrain] ?? PALETTE.sandDark;
+  ctx.fillStyle = hex(speck);
+  for (let i = 0; i < 4; i++) {
+    ctx.fillRect(x + ((h >> (i * 5)) % 26) + 3, y + ((h >> (i * 5 + 2)) % 26) + 3, 2, 1);
+  }
+  if (terrain === 'asfalt') {
+    ctx.fillStyle = hex(PALETTE.asphaltLine);
+    for (let i = 0; i < T; i += 16) ctx.fillRect(x + i + 4, y + 15, 8, 2);
+  } else if (terrain === 'kaya') {
+    ctx.fillStyle = hex(PALETTE.rockDark);
+    ctx.fillRect(x, y, T, 2);
+    ctx.fillRect(x, y, 2, T);
+    ctx.fillStyle = hex(PALETTE.rockLight);
+    ctx.fillRect(x + 5, y + 5, 8, 3);
+  } else if (terrain === 'torba') {
+    ctx.fillStyle = hex(PALETTE.bagDark);
+    for (let i = 0; i < T; i += 8) ctx.fillRect(x + 2, y + i + 2, T - 4, 1);
+  }
 }
