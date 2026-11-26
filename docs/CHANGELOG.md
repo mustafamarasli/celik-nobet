@@ -23,4 +23,4 @@
 - Web Audio ile sentezlenen efektler; ses ve sarsıntı ayrı kapatılabilir.
 - PWA: manifest, ikonlar (kodla üretilmiş PNG), service worker (cache-first), iOS meta etiketleri.
 - Yan çevrilince "Telefonu dik tutun" uyarısı; sekme arka plana gidince oyun duraklar.
-- Testler: `npm test` (56 test).
+- Testler: `npm test` (76 test).

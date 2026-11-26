@@ -18,7 +18,7 @@ Durum sözlüğü: **Bekliyor** · **Devam** · **Test edildi** (otomatik ve/vey
 
 ## Test sonuçları
 
-- `node --test tests/` → 56/56 geçti (çekirdek mantık, harita ulaşılabilirliği, dosya tutarlılığı).
+- `node --test tests/` → 76/76 geçti (çekirdek mantık, harita ulaşılabilirliği, dosya tutarlılığı).
 - Tarayıcı (yerel sunucu): menü akışı, görev başlatma, klavye hareketi, ateş, duraklatma, Türkçe karakterler: doğrulandı.
 
 ## Bilinen sınırlar
